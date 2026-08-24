@@ -1,22 +1,34 @@
 package main
 
 import (
+	"fmt"
 	"net/http"
 
 	"github.com/gin-gonic/gin"
+
+	"go-url-shortener/internal/config"
 )
 
 func main() {
-	// Create a Gin router
+	// Load application configuration.
+	cfg := config.Load()
+
+	// Create Gin router.
 	router := gin.Default()
 
-	// Health check endpoint
+	// Health check endpoint.
 	router.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{
 			"status": "ok",
 		})
 	})
 
-	// Start the server
-	router.Run(":8080")
+	// Start HTTP server.
+	serverAddress := ":" + cfg.Port
+
+	fmt.Printf("Server running on http://localhost%s\n", serverAddress)
+
+	if err := router.Run(serverAddress); err != nil {
+		panic(err)
+	}
 }

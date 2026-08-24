@@ -1,0 +1,20 @@
+go-url-shortener/
+│
+├── cmd/
+│   └── server/
+│
+├── internal/
+│   ├── config/
+│   ├── database/
+│   ├── handlers/
+│   ├── middleware/
+│   ├── models/
+│   ├── repository/
+│   ├── routes/
+│   ├── services/
+│   └── utils/
+│
+├── migrations/
+├── docs/
+├── scripts/
+└── test/
